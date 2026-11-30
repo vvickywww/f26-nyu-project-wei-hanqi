@@ -1,39 +1,56 @@
 ### Week 11 — November 23, 2026
 USER STORY AUDIT
-MAIN STORY:
-Criterion 1:
-  Status (✅ / 🟡 / ❌):
-  Notes:
-Criterion 2:
-  Status (✅ / 🟡 / ❌):
-  Notes:
-Criterion 3:
-  Status (✅ / 🟡 / ❌):
-  Notes:
+**USER STORY AUDIT**
+
+**MAIN STORY (Feature 1: Presentation Challenge Generator):**
+As a college student preparing for a presentation, I want to receive unexpected presentation challenges so that I can practice responding when things don't go according to plan.
+
+Criterion 1: The app provides a random challenge when the user starts a practice round.
+  Status (✅ / 🟡 / ❌): ✅
+  Notes: When the user clicks Start Practice and steps through their slides on practice.html, a random challenge from the challenges array automatically pops up at a random slide (challengeSlide) partway through the session.
+
+Criterion 2: Challenges include different situations, such as time pressure, explaining an idea simply, skipping a slide, or answering a question.
+  Status (✅ / 🟡 / ❌): ✅
+  Notes: The challenges array in challenge.js includes varied real-world interruption prompts (covering time pressure, audience questions, technical hiccups, and simplifying explanations), and the app also adds live time pressure through the countdown timer set on index.html.
+
+Criterion 3: The user can generate another challenge after completing one.
+  Status (✅ / 🟡 / ❌): ✅
+  Notes: Once the challenge card appears on practice.html, clicking the Shuffle Challenge button picks a different random challenge index (without repeating the current card back-to-back) and redraws the card and counter immediately.
+
+**SECONDARY STORY (Feature 2: Feedback & Progress Tracking):**
+As a college student practicing for a presentation, I want to receive feedback after each challenge and track my progress so that I can see what I’m improving and what I still need to practice.
+
+Criterion 1: After each challenge, the user can receive brief feedback on their performance, including strengths and areas to improve.
+  Status (✅ / 🟡 / ❌): 🟡
+  Notes: The practice screen shows live status messages for slide progress ("Keep going! You are currently on slide X") and timer pacing on index.html, but it does not yet evaluate the user's spoken/typed response to give personalized strengths and areas to improve.
+
+Criterion 2: The user can view their previous practice result.
+  Status (✅ / 🟡 / ❌): ❌
+  Notes: Clicking End Practice opens report.html, which has the layout ready for a session summary, but it currently displays static placeholder stats instead of pulling the user's completed time, slide count, and challenge data from localStorage.
 
 **USER TEST NOTES (filled in by the maker)**
 
 Maker: Vicky
-Tester: 
+Tester: Jiaming
 Who the user is (one sentence): A college student preparing for a 5-minute class presentation who wants to practice pacing their slides and handling unexpected questions.
 
-Task 1 (full main story — set a timer, start practice, click through slides, and respond to the random challenge):
-  Completed?  Yes
-  Where they hesitated or got stuck: On the home page, they paused briefly after typing "5" into the timer box because they looked for a "Save" button before noticing the confirmation message underneath. On the practice page, they didn't realize the challenge card was hidden at first until it suddenly popped up around Slide 6.
+Task 1: Imagine you have a 5-minute class presentation coming up. On the home page, set your practice time to 5 minutes, start your practice session, and click through your slides until a random challenge pops up, then swap it for a different challenge and finish walking through the rest of the slides.
+  Completed?  No
+  Where they hesitated or got stuck: On the home page, They clicked "Class presentation" and "Upload from files" on the home page multiple times, then clicked "Start Practice" expecting to see their own slides and a classroom background. On the practice page, they didn't realize the challenge card was hidden at first until it suddenly popped up around Slide 6.
   What they said they expected: They expected the countdown to start immediately on the practice page (which worked), and they liked that the challenge interrupted them partway through, though they expected a brief sound or highlight when the challenge appeared so they wouldn't miss it while reading their slides.
 
-Task 2 (customize the session by choosing a presentation setting and uploading slides on the home page):
-  Completed?  No
-  Where they hesitated or got stuck: They clicked "Class presentation" and "Upload from files" on the home page multiple times, then clicked "Start Practice" expecting to see their own slides and a classroom background.
-  What they said they expected: They expected the setting buttons to highlight when clicked and change the background placeholder on the practice page, and they expected to see real slide images instead of "Slide 1" placeholder text.
-
-Task 3 (optional — test clearing the timer box and using the Shuffle Challenge button):
+Task 2 Suppose the challenge that popped up doesn't fit your presentation topic. Swap it out for a different interruption.
   Completed?  Yes
-  Where they hesitated or got stuck: No hesitation—when they deleted the number in the timer box, the helper message immediately told them to enter a number between 1 and 60 minutes, and clicking "Shuffle Challenge" swapped the prompt right away.
-  What they said they expected: They expected an error or broken timer when leaving the box blank, so they were pleasantly surprised that the practice page safely defaulted to 15:00.
+  Where they hesitated or got stuck: On the practice page, they didn't realize the challenge card was hidden at first until it suddenly popped up around Slide 6.
+  What they said they expected: They expected the page can respond to the challenge, e.g. when the challenge says: there's a technical issue and your slides doesn't work. the slide section can go black.
+
+Task 3 Finish clicking through the remaining slides and end your session to view your practice report.
+  Completed?  Yes
+  Where they hesitated or got stuck: After clicking through to Slide 15, they noticed the "Next Slide" button disappeared and read the message telling them to click "End Practice," but they paused looking around the main card before spotting the "End Practice" button at the bottom of the page. Once they landed on report.html, they paused again because the report still showed static placeholder stats instead of their actual session time and challenge results.
+  What they said they expected: They expected the "End Practice" button to appear right where the "Next Slide" button used to be on Slide 15, and they expected the report page to automatically show the 3-minute timer they set, how many slides they finished, and which challenge card they practiced.
 
 Tester's one-line takeaway (ask them at the end):
-
+"The one thing I'd fix first is making the slide upload and presentation setting buttons work so the practice screen shows my real slides instead of placeholder text."
 
 ### Week 10 — November 22, 2026
 **Event Plan**
