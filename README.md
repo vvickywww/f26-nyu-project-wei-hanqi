@@ -1,5 +1,4 @@
 ### Week 11 — November 23, 2026
-USER STORY AUDIT
 **USER STORY AUDIT**
 
 **MAIN STORY (Feature 1: Presentation Challenge Generator):**
