@@ -51,6 +51,20 @@ Task 3 Finish clicking through the remaining slides and end your session to view
 Tester's one-line takeaway (ask them at the end):
 "The one thing I'd fix first is making the slide upload and presentation setting buttons work so the practice screen shows my real slides instead of placeholder text."
 
+**PUNCH LIST**
+
+**MUST SHIP** (aim for 3–5 items; note where each came from: story audit or user test)
+- **Connect presentation setting buttons to the practice background** — *from user test (Task 2 stumble) & story audit*: Make the setting buttons on index.html (*Class presentation*, *Pitch*, *Thesis / Research*, *Others*) interactive so the chosen room environment updates the background visual on practice.html instead of showing placeholder text.
+- **Make the End Practice flow clear on Slide 15** — *from user test (Task 3 stumble)*: Highlight or surface the End Practice button clearly when the presenter reaches Slide 15 so they don't pause looking for how to finish their session.
+
+**NICE TO HAVE**
+- **Make slide upload / slide deck selection work on the home page** — *from user test (Task 2 stumble) & story audit*: Handling multi-file uploads across separate pages in vanilla JavaScript risks breaking our current `render()` state loop, so I am holding off on this unless the core setting backgrounds and End Practice flow finish early.
+- **Add a visual alert/highlight when the random challenge pops up** — *from user test (Task 1 stumble)*: Give the challenge card a noticeable border highlight or "New Challenge!" badge when currentSlide reaches challengeSlide so presenters spot it right away while reading their slides.
+
+**CUT** (item, then why)
+- **Personalized performance feedback after each challenge (strengths and areas to improve)** — *from story audit (Feature 2, Criterion 1 🟡)*: Evaluating spoken or typed answers to generate custom strengths and improvement tips requires complex grading logic or external AI APIs that go beyond our one-week scope.
+- **Viewing previous practice results on report.html** — *from story audit (Feature 2, Criterion 2 ❌) & user test (Task 3 stumble)*: Building a full historical session tracker and dynamic report view takes extra state persistence across sessions, so I am focusing first on making the core live practice screen (room backgrounds and slide flow) complete.
+
 ### Week 10 — November 22, 2026
 **Event Plan**
 - **User story:** As a student practicing my presentation, I want to type how many minutes I have on the home page and see a live countdown start as soon as I click Start Practice, so that I can practice pacing my slides under real time limits.
