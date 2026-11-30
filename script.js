@@ -26,6 +26,9 @@ if (typeof challenges !== "undefined" && challenges.length > 0) {
 // targetMinutes: stores the practice time in minutes typed on index.html
 let targetMinutes = localStorage.getItem("targetMinutes") || "";
 
+// selectedSetting: tracks which room background picture the user chose on index.html
+let selectedSetting = localStorage.getItem("selectedSetting") || "classroom";
+
 // secondsLeft: remaining countdown seconds on practice.html (defaults to 15 minutes)
 let secondsLeft = 15 * 60;
 if (isValidTimer(targetMinutes)) {
@@ -36,6 +39,9 @@ if (isValidTimer(targetMinutes)) {
 const practiceTimeInput = document.getElementById("practice-time");
 const timerStatus = document.getElementById("timer-status");
 const timeDisplay = document.getElementById("time-display");
+
+const settingButtons = document.querySelectorAll(".setting-button");
+const settingCard = document.getElementById("setting-card");
 
 const challengeDisplay = document.getElementById("challenge-display");
 const challengeCount = document.getElementById("challenge-count");
@@ -62,6 +68,26 @@ function render() {
       timerStatus.textContent =
         "Enter a practice time between 1 and 60 minutes.";
     }
+  }
+
+  // Highlight the selected setting button on index.html
+  settingButtons.forEach((button) => {
+    if (button.dataset.setting === selectedSetting) {
+      button.classList.add("is-selected");
+    } else {
+      button.classList.remove("is-selected");
+    }
+  });
+
+  // Apply the selected background picture on practice.html
+  if (settingCard) {
+    settingCard.classList.remove(
+      "bg-classroom",
+      "bg-pitch",
+      "bg-thesis",
+      "bg-others"
+    );
+    settingCard.classList.add("bg-" + selectedSetting);
   }
 
   // 3. Draw the live MM:SS countdown in the header of practice.html
@@ -143,6 +169,15 @@ if (practiceTimeInput) {
     render();
   });
 }
+
+// "click" event: saves the selected presentation setting on index.html and redraws
+settingButtons.forEach((button) => {
+  button.addEventListener("click", () => {
+    selectedSetting = button.dataset.setting;
+    localStorage.setItem("selectedSetting", selectedSetting);
+    render();
+  });
+});
 
 // Start the 1-second countdown automatically when practice.html loads
 if (timeDisplay) {
