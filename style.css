@@ -1,5 +1,7 @@
 /* LAYOUT PLAN
 - 2D CSS Grid Components:
+  - main (Page Shell): Page-level grid with gap: var(--space-32) for consistent spacing betwe/* LAYOUT PLAN
+- 2D CSS Grid Components:
   - main (Page Shell): Page-level grid with gap: var(--space-32) for consistent spacing between vertical sections.
   - .setup-grid (index.html): 3-column grid (repeat(3, 1fr)) for side-by-side setup cards.
   - .practice-grid (practice.html): 2-column grid (3fr 2fr) for slide view and setting/challenge controls.
@@ -138,31 +140,6 @@ button, a.btn {
   margin-top: var(--space-8); /* 8px spacing between stacked buttons */
 }
 
-/* MOBILE MEDIA QUERY (Screen widths 700px or narrower) */
-@media (max-width: 700px) {
-  /* Header stacks title and timer vertically */
-  header {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: var(--space-8);
-  }
-
-  /* index.html setup cards stack into a single column */
-  .setup-grid {
-    grid-template-columns: 1fr;
-  }
-
-  /* practice and challenge screens collapse to single column */
-  .practice-grid {
-    grid-template-columns: 1fr;
-  }
-
-  /* report action buttons stack vertically */
-  .next-steps-grid {
-    grid-template-columns: 1fr;
-  }
-}
-
 /* === Presentation Setting Backgrounds (Week 11) === */
 
 /* Highlight the active setting button on index.html */
@@ -177,7 +154,16 @@ button, a.btn {
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
-  min-height: 320px;
+  min-height: 600px;
+}
+
+/* Full-Width Stage When Practicing Without Slides */
+.practice-grid.no-slides-mode {
+  grid-template-columns: 1fr;
+}
+
+.practice-grid.no-slides-mode #setting-card {
+  min-height: 650px;
 }
 
 /* Individual setting background pictures */
@@ -210,4 +196,55 @@ button, a.btn {
   background-color: rgba(255, 255, 255, 0.92);
   padding: var(--space-16);
   border-radius: var(--space-8);
+}
+
+/* === Challenge Card Bounce Animation (Week 11) === */
+@keyframes bounce {
+  0%   { transform: translateY(0); }
+  50%  { transform: translateY(-20px); }
+  100% { transform: translateY(0); }
+}
+
+#challenge-display .challenge {
+  animation-name: bounce;
+  animation-duration: 0.9s;
+  animation-iteration-count: infinite;
+  animation-timing-function: ease-in-out;
+}
+
+/* Stops the bounce once the user clicks "Challenge Accepted" */
+#challenge-display .challenge.is-accepted {
+  animation: none;
+  border: 2px solid var(--accent-sage);
+}
+
+/* === Disabled "Coming soon" Button === */
+button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* MOBILE MEDIA QUERY (Screen widths 700px or narrower) */
+@media (max-width: 700px) {
+  /* Header stacks title and timer vertically */
+  header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-8);
+  }
+
+  /* index.html setup cards stack into a single column */
+  .setup-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* practice and challenge screens collapse to single column */
+  .practice-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* report action buttons stack vertically */
+  .next-steps-grid {
+    grid-template-columns: 1fr;
+  }
 }
