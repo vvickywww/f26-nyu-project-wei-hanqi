@@ -3,35 +3,43 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>My Project</title>
+    <title>Practice Report</title>
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
-    <!-- START BELOW -->
-<main>
-    <!-- HERO / REPORT SUMMARY SECTION -->
-    <section>
-      <h1>Practice Report</h1>
-      <p>You’ve practiced for 15 mins today!</p>
-    </section>
+    <main>
+      <!-- HERO / REPORT SUMMARY SECTION -->
+      <section class="setup-card">
+        <h1>Practice Report</h1>
+        <p id="report-timer">Target time: 15 minutes</p>
+        <p id="report-setting">Setting: Class presentation</p>
+        <p id="report-slides">Slides completed: 15 of 15</p>
+      </section>
 
-    <!-- COMPLETED CHALLENGES SECTION -->
-    <section>
-      <h2>You’ve finished the following challenge(s)</h2>
-      <h3>Challenge: Time Cut</h3>
-      <p>Due to an emergency, you only have 30 secs left to wrap up your presentation!</p>
-    </section>
+      <!-- COMPLETED CHALLENGES SECTION -->
+      <section class="setup-card">
+        <h2>You’ve finished the following challenge(s)</h2>
+        <h3 id="report-challenge-name">No challenge triggered</h3>
+        <p id="report-challenge-desc">
+          You ended practice before reaching the challenge slide.
+        </p>
+        <p id="report-challenge-status" class="message"></p>
+      </section>
 
-    <!-- NAVIGATION ACTIONS SECTION -->
-    <section>
-      <h2>Next Steps</h2>
-  <div class="next-steps-grid">
-      <a href="practice.html">Practice Again</a>
-      <a href="index.html">Go to Home Page</a>
-  </div>
-    </section>
+      <!-- NAVIGATION ACTIONS SECTION -->
+      <section>
+        <h2>Next Steps</h2>
+        <div class="next-steps-grid">
+          <a href="practice.html" class="btn">Practice Again</a>
+          <a href="index.html" class="btn">Go to Home Page</a>
+        </div>
+      </section>
+    </main>
 
-  </main>
+    <script src="challenge.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
 
   </body>
 </html>
