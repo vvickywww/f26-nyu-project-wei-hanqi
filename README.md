@@ -1,4 +1,6 @@
 ### Week 11 — November 23, 2026
+link for my project: https://vvickywww.github.io/f26-nyu-project-wei-hanqi/
+
 **USER STORY AUDIT**
 
 **MAIN STORY (Feature 1: Presentation Challenge Generator):**
