@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>My Project</title>
+    <title>Practice Session — OffScript</title>
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
@@ -15,9 +15,9 @@
 
     <!-- MAIN CONTENT -->
     <main>
-      <div class="practice-grid">
-        <!-- CURRENT SLIDE SECTION -->
-        <section class="practice-card">
+      <div id="practice-grid" class="practice-grid">
+        <!-- CURRENT SLIDE SECTION (hidden automatically in "no-slides" mode) -->
+        <section id="slide-card" class="practice-card">
           <h2 id="slide-title">Slide 1</h2>
           <p id="slide-description">Current slide content appears here.</p>
           <p id="slide-count" class="progress-text">Slide 1 of 15</p>
@@ -31,20 +31,20 @@
           </p>
         </section>
 
-       <!-- PRESENTATION BACKGROUND / VISUAL SETTING & RANDOM CHALLENGE -->
-<section id="setting-card" class="practice-card">
-  <p id="setting-label" class="progress-text">Setting: Class presentation</p>
-  <p id="challenge-count" class="progress-text"></p>
-  <div id="challenge-display"></div>
-  <button id="shuffle-button" type="button" class="btn btn-secondary">
-    Shuffle Challenge
-  </button>
-</section>
+        <!-- PRESENTATION BACKGROUND / VISUAL SETTING & RANDOM CHALLENGE -->
+        <section id="setting-card" class="practice-card">
+          <p id="setting-label" class="progress-text">Setting: Class presentation</p>
+          <p id="challenge-count" class="progress-text"></p>
+          <div id="challenge-display"></div>
+          <button id="shuffle-button" type="button" class="btn btn-secondary">
+            Shuffle Challenge
+          </button>
+        </section>
       </div>
 
       <!-- END PRACTICE -->
       <section class="end-section">
-        <a href="report.html" class="btn btn-secondary">End Practice</a>
+        <a id="end-button" href="report.html" class="btn btn-secondary">End Practice</a>
       </section>
     </main>
 
@@ -52,3 +52,4 @@
     <script src="script.js"></script>
   </body>
 </html>
+
