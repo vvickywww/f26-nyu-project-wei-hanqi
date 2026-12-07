@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>My Project</title>
+    <title>OffScript — Presentation Practice</title>
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
@@ -17,10 +17,10 @@
       <!-- 3-Column Desktop Grid Wrapper -->
       <div class="setup-grid">
         <section id="setup" class="setup-card">
-          <h2>Upload slides</h2>
-          <p>Choose a presentation file, or practice without slides.</p>
-          <button type="button">Upload from files</button>
-          <button type="button">Practice without slides</button>
+          <h2>Slides</h2>
+          <button type="button" disabled>Upload from files (Coming soon)</button>
+          <button id="no-slides-btn" type="button">Practice without slides</button>
+          <p id="upload-status" class="message" role="status"></p>
         </section>
 
         <section class="setup-card">
@@ -37,22 +37,26 @@
           <p id="timer-status" class="message" role="status"></p>
         </section>
 
-<section class="setup-card">
-  <h2>Choose a presentation setting</h2>
-  <button type="button" class="setting-button" data-setting="classroom">Class presentation</button>
-  <button type="button" class="setting-button" data-setting="pitch">Pitch</button>
-  <button type="button" class="setting-button" data-setting="thesis">Thesis / Research</button>
-  <button type="button" class="setting-button" data-setting="others">Others</button>
-</section>
+        <section class="setup-card">
+          <h2>Choose a presentation setting</h2>
+          <button type="button" class="setting-button" data-setting="classroom">Class presentation</button>
+          <button type="button" class="setting-button" data-setting="pitch">Pitch</button>
+          <button type="button" class="setting-button" data-setting="thesis">Thesis / Research</button>
+          <button type="button" class="setting-button" data-setting="others">Others</button>
+        </section>
       </div>
 
       <!-- START PRACTICE SECTION -->
       <section>
         <h2>Ready to start?</h2>
         <p>When your settings are ready, begin your practice session.</p>
-        <a href="practice.html" class="btn">Start Practice</a>
+        <a id="start-practice-link" href="practice.html" class="btn">Start Practice</a>
       </section>
     </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
 
     <script src="script.js"></script>
   </body>
